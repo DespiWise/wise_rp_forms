@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wise RP — Заявки</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f1117; color: #e6e6e6; min-height: 100vh; }
+  header { background: #161a26; padding: 22px; text-align: center; border-bottom: 2px solid #2b3040; }
+  header h1 { font-size: 26px; color: #f5c542; letter-spacing: 1px; }
+  header p { color: #9aa0b5; margin-top: 6px; font-size: 14px; }
+  .tabs { display: flex; justify-content: center; gap: 10px; padding: 18px; flex-wrap: wrap; }
+  .tab-btn { padding: 10px 20px; border: 1px solid #2b3040; background: #161a26; color: #c9cde0; border-radius: 8px; cursor: pointer; font-size: 15px; transition: .2s; }
+  .tab-btn:hover { border-color: #f5c542; }
+  .tab-btn.active { background: #f5c542; color: #111; border-color: #f5c542; font-weight: 600; }
+  .container { max-width: 640px; margin: 0 auto 40px; padding: 0 16px; }
+  .form-panel { display: none; background: #161a26; border: 1px solid #2b3040; border-radius: 12px; padding: 26px; }
+  .form-panel.active { display: block; }
+  .form-panel h2 { color: #f5c542; font-size: 20px; margin-bottom: 18px; }
+  label { display: block; margin: 14px 0 6px; font-size: 14px; color: #c9cde0; }
+  input, select, textarea { width: 100%; padding: 11px 12px; background: #0f1117; border: 1px solid #2b3040; color: #e6e6e6; border-radius: 8px; font-size: 15px; outline: none; }
+  input:focus, select:focus, textarea:focus { border-color: #f5c542; }
+  textarea { min-height: 110px; resize: vertical; font-family: inherit; }
+  .required::after { content: " *"; color: #e05a5a; }
+  .submit-btn { margin-top: 22px; width: 100%; padding: 14px; background: #f5c542; color: #111; border: none; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; transition: .2s; }
+  .submit-btn:hover { background: #ffd45e; }
+  .submit-btn:disabled { background: #6b6b6b; cursor: wait; }
+  .status { margin-top: 14px; text-align: center; font-size: 15px; min-height: 22px; }
+  .status.ok { color: #5ad48a; }
+  .status.err { color: #e05a5a; }
+  .status.wait { color: #f5c542; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Wise RP — Подача заявок</h1>
+  <p>Выберите тип заявки и заполните форму</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" data-form="faction">Заявка во фракцию</button>
+  <button class="tab-btn" data-form="unban">Разбан</button>
+  <button class="tab-btn" data-form="complaint">Жалоба</button>
+  <button class="tab-btn" data-form="lawsuit">Иск</button>
+</div>
+
+<div class="container">
+  <!-- ФОРМА 1: ФРАКЦИЯ -->
+  <div class="form-panel active" id="form-faction">
+    <h2>🎖️ Заявка во фракцию</h2>
+    <form id="faction-form">
+      <label class="required">Ваш ник (Имя_Фамилия)</label>
+      <input type="text" name="nick" required placeholder="Иван_Петров">
+      <label class="required">Фракция</label>
+      <select name="fraction" required>
+        <option value="">— Выберите фракцию —</option>
+        <option>Полиция</option>
+        <option>Армия</option>
+        <option>Больница</option>
+        <option>Правительство</option>
+        <option>Мэрия</option>
+        <option>ФБР</option>
+        <option>СМИ</option>
+        <option>Автошкола</option>
+      </select>
+      <label class="required">Желаемая должность</label>
+      <select name="rank" required>
+        <option value="">— Выберите должность —</option>
+        <option>Рядовой</option>
+        <option>Сержант</option>
+        <option>Старший состав</option>
+        <option>Руководство</option>
+      </select>
+      <label>Ваш возраст (IC)</label>
+      <input type="number" name="age" min="14" max="80" placeholder="21">
+      <label>Почему именно вы?</label>
+      <textarea name="reason" placeholder="Расскажите о себе и опыте..."></textarea>
+      <label class="required">Ваш Discord (ник#тег или @ник)</label>
+      <input type="text" name="discord" required placeholder="example#0001">
+      <label class="required">Дата подачи</label>
+      <input type="text" name="date" required placeholder="07.12.2026">
+      <button type="submit" class="submit-btn">Отправить</button>
+      <div class="status"></div>
+    </form>
+  </div>
+
+  <!-- ФОРМА 2: РАЗБАН -->
+  <div class="form-panel" id="form-unban">
+    <h2>🔓 Заявка на разбан</h2>
+    <form id="unban-form">
+      <label class="required">Ваш ник (Имя_Фамилия)</label>
+      <input type="text" name="nick" required placeholder="Иван_Петров">
+      <label class="required">Ник администратора, который выдал бан</label>
+      <input type="text" name="admin" required placeholder="Ник_админа">
+      <label class="required">Дата бана</label>
+      <input type="text" name="ban_date" required placeholder="01.12.2026">
+      <label class="required">Причина бана</label>
+      <input type="text" name="ban_reason" required placeholder="Указана в бан-листе">
+      <label class="required">Почему вас стоит разбанить?</label>
+      <textarea name="reason" required placeholder="Аргументируйте..."></textarea>
+      <label class="required">Ваш Discord</label>
+      <input type="text" name="discord" required placeholder="example#0001">
+      <label class="required">Дата подачи</label>
+      <input type="text" name="date" required placeholder="07.12.2026">
+      <button type="submit" class="submit-btn">Отправить</button>
+      <div class="status"></div>
+    </form>
+  </div>
+
+  <!-- ФОРМА 3: ЖАЛОБА -->
+  <div class="form-panel" id="form-complaint">
+    <h2>⚠️ Жалоба</h2>
+    <form id="complaint-form">
+      <label class="required">Ваш ник (Имя_Фамилия)</label>
+      <input type="text" name="nick" required placeholder="Иван_Петров">
+      <label class="required">Ник нарушителя</label>
+      <input type="text" name="offender" required placeholder="Иван_Петров">
+      <label class="required">Вид нарушения</label>
+      <select name="type" required>
+        <option value="">— Выберите нарушение —</option>
+        <option>ДМ (Deathmatch)</option>
+        <option>Читы / софт</option>
+        <option>Оскорбления</option>
+        <option>Метагейминг</option>
+        <option>Жалоба на администрацию</option>
+        <option>Другое</option>
+      </select>
+      <label class="required">Описание ситуации</label>
+      <textarea name="description" required placeholder="Опишите, что произошло..."></textarea>
+      <label>Доказательства (ссылка на скриншот/видео)</label>
+      <input type="text" name="proof" placeholder="https://...">
+      <label class="required">Ваш Discord</label>
+      <input type="text" name="discord" required placeholder="example#0001">
+      <label class="required">Дата подачи</label>
+      <input type="text" name="date" required placeholder="07.12.2026">
+      <button type="submit" class="submit-btn">Отправить</button>
+      <div class="status"></div>
+    </form>
+  </div>
+
+  <!-- ФОРМА 4: ИСК -->
+  <div class="form-panel" id="form-lawsuit">
+    <h2>⚖️ Иск</h2>
+    <form id="lawsuit-form">
+      <label class="required">Ваш ник (Имя_Фамилия)</label>
+      <input type="text" name="nick" required placeholder="Иван_Петров">
+      <label class="required">Против кого подаёте (ник ответчика)</label>
+      <input type="text" name="defendant" required placeholder="Иван_Петров">
+      <label class="required">Суть иска</label>
+      <textarea name="description" required placeholder="Опишите претензию..."></textarea>
+      <label class="required">Требуемая сумма компенсации ($)</label>
+      <input type="number" name="amount" min="0" required placeholder="50000">
+      <label>Доказательства (ссылка на скриншот/видео)</label>
+      <input type="text" name="proof" placeholder="https://...">
+      <label class="required">Ваш Discord</label>
+      <input type="text" name="discord" required placeholder="example#0001">
+      <label class="required">Дата подачи</label>
+      <input type="text" name="date" required placeholder="07.12.2026">
+      <button type="submit" class="submit-btn">Отправить</button>
+      <div class="status"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+const WEBHOOK_URL = "https://discord.com/api/webhooks/1579406988696359024/tZpO17AqFzT49hUkNVNzofJqIqiHTfROMS2SA-NjcjH7IbDupZB_7R1e9YIrLSJod7_H";
+
+const FORM_TITLES = {
+  "faction-form":   { emoji: "🎖️", title: "Заявка во фракцию", color: 0x4aa3ff, exclude: [] },
+  "unban-form":     { emoji: "🔓", title: "Заявка на разбан", color: 0x5ad48a, exclude: [] },
+  "complaint-form": { emoji: "⚠️", title: "Жалоба", color: 0xe0a54a, exclude: [] },
+  "lawsuit-form":   { emoji: "⚖️", title: "Иск", color: 0xc78bff, exclude: [] }
+};
+
+// Переключение вкладок
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('form-' + btn.dataset.form).classList.add('active');
+  });
+});
+
+function sendToDiscord(form) {
+  const meta = FORM_TITLES[form.id];
+  const status = form.querySelector('.status');
+  const btn = form.querySelector('.submit-btn');
+  const data = new FormData(form);
+
+  const fields = [];
+  for (const [name, value] of data.entries()) {
+    fields.push({ name: name, value: String(value).slice(0, 1000) || "—", inline: name === "date" });
+  }
+
+  const payload = {
+    embeds: [{
+      title: meta.emoji + " " + meta.title,
+      color: meta.color,
+      fields: fields,
+      footer: { text: "Wise RP • Автоматическая заявка" },
+      timestamp: new Date().toISOString()
+    }]
+  };
+
+  btn.disabled = true;
+  status.className = "status wait";
+  status.textContent = "Отправка...";
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+
+  fetch(WEBHOOK_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+    signal: controller.signal
+  })
+  .then(r => {
+    clearTimeout(timer);
+    if (r.ok) {
+      status.className = "status ok";
+      status.textContent = "✅ Заявка отправлена! Ждите ответа в Discord.";
+      form.reset();
+    } else {
+      throw new Error("HTTP " + r.status);
+    }
+  })
+  .catch(e => {
+    clearTimeout(timer);
+    status.className = "status err";
+    status.textContent = "❌ Ошибка отправки: " + e.message + ". Проверьте интернет и попробуйте ещё раз.";
+  })
+  .finally(() => { btn.disabled = false; });
+}
+
+document.querySelectorAll('form').forEach(form => {
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    sendToDiscord(form);
+  });
+});
+</script>
+</body>
+</html>
