@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WISE RP — Заявления</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #0f0f13; color: #e8e8ee; padding: 20px; }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  h1 { text-align: center; margin-bottom: 6px; font-size: 26px; }
+  .subtitle { text-align: center; color: #9a9ab0; margin-bottom: 24px; font-size: 14px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .tab { flex: 1 1 45%; padding: 12px 10px; background: #1a1a24; border: 1px solid #2c2c3a; border-radius: 10px;
+         color: #e8e8ee; font-size: 14px; cursor: pointer; text-align: center; transition: .2s; }
+  .tab.active { background: #2b2b45; border-color: #5a5ad2; }
+  .form-card { background: #17171f; border: 1px solid #2c2c3a; border-radius: 12px; padding: 20px; display: none; }
+  .form-card.active { display: block; }
+  .form-card h2 { font-size: 18px; margin-bottom: 4px; }
+  .form-card .hint { color: #9a9ab0; font-size: 13px; margin-bottom: 16px; }
+  label { display: block; font-size: 13px; color: #b8b8cc; margin: 12px 0 5px; }
+  input, textarea, select { width: 100%; padding: 10px 12px; background: #0f0f16; border: 1px solid #2c2c3a;
+         border-radius: 8px; color: #e8e8ee; font-size: 14px; }
+  textarea { min-height: 80px; resize: vertical; }
+  .req { color: #ff6b6b; }
+  button { margin-top: 18px; width: 100%; padding: 13px; background: #5a5ad2; border: none; border-radius: 10px;
+         color: #fff; font-size: 15px; font-weight: bold; cursor: pointer; }
+  button:hover { background: #6c6ce0; }
+  button:disabled { background: #444; cursor: wait; }
+  .success { display: none; margin-top: 14px; padding: 12px; background: #12351f; border: 1px solid #2e7d43;
+         border-radius: 8px; color: #7ee2a0; font-size: 14px; }
+  .error { display: none; margin-top: 14px; padding: 12px; background: #3a1520; border: 1px solid #a04050;
+         border-radius: 8px; color: #ff9aa8; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📜 WISE RP — Заявления</h1>
+  <div class="subtitle">Выбери тип заявления и заполни форму. Поля со звёздочкой <span class="req">*</span> обязательны.</div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="show(0)">🎖️ Заявка во фракцию</div>
+    <div class="tab" onclick="show(1)">🔓 Заявление на разбан</div>
+    <div class="tab" onclick="show(2)">⚖️ Жалоба на игрока</div>
+    <div class="tab" onclick="show(3)">🏛️ Иск в прокуратуру</div>
+  </div>
+
+  <form class="form-card active" id="form0" data-type="Заявка во фракцию" data-emoji="🎖️">
+    <h2>🎖️ Заявка во фракцию</h2>
+    <div class="hint">Заявка уйдёт администрации в Discord. Ответ придёт на форуме.</div>
+    <label>1. Ваш ник <span class="req">*</span></label><input type="text" required>
+    <label>2. Ваш реальный возраст <span class="req">*</span></label><input type="number" min="1" required>
+    <label>3. RP-возраст персонажа</label><input type="number" min="1">
+    <label>4. Фракция <span class="req">*</span></label>
+    <select required><option value="">— выберите —</option><option>ВС РФ</option><option>МВД</option><option>ГИБДД</option><option>Правительство</option><option>Больница</option></select>
+    <label>5. Почему хотите вступить <span class="req">*</span></label><textarea required></textarea>
+    <label>6. Ваш опыт в RP</label><textarea></textarea>
+    <label>7. Часы в игре</label><input type="text">
+    <label>8. Знаете ли вы устав фракции? <span class="req">*</span></label>
+    <select required><option value="">— выберите —</option><option>Да</option><option>Нет</option></select>
+    <label>9. Ссылка на скриншоты достижений</label><input type="text">
+    <label>10. Дата подачи <span class="req">*</span></label><input type="date" required>
+    <button type="submit">Отправить заявку</button>
+    <div class="success">✅ Заявка отправлена! Администрация рассмотрит её в ближайшее время.</div>
+    <div class="error">❌ Ошибка отправки. Проверьте интернет и попробуйте ещё раз.</div>
+  </form>
+
+  <form class="form-card" id="form1" data-type="Заявление на разбан" data-emoji="🔓">
+    <h2>🔓 Заявление на разбан</h2>
+    <div class="hint">Пишите честно — раскаяние повышает шансы на разбан.</div>
+    <label>1. Ваш ник <span class="req">*</span></label><input type="text" required>
+    <label>2. Ник администратора, выдавшего бан</label><input type="text">
+    <label>3. Причина бана <span class="req">*</span></label><input type="text" required>
+    <label>4. Дата и время бана</label><input type="date">
+    <label>5. Что вы нарушили и почему это было неправильно <span class="req">*</span></label><textarea required></textarea>
+    <label>6. Почему больше не будете нарушать правила <span class="req">*</span></label><textarea required></textarea>
+    <label>7. Ссылка на скриншот бана</label><input type="text">
+    <button type="submit">Отправить заявление</button>
+    <div class="success">✅ Заявление отправлено! Ожидайте решения администрации.</div>
+    <div class="error">❌ Ошибка отправки. Проверьте интернет и попробуйте ещё раз.</div>
+  </form>
+
+  <form class="form-card" id="form2" data-type="Жалоба на игрока" data-emoji="⚖️">
+    <h2>⚖️ Жалоба на игрока</h2>
+    <div class="hint">Одна жалоба — раз в час. Ложные жалобы наказываются.</div>
+    <label>1. Ваш ник <span class="req">*</span></label><input type="text" required>
+    <label>2. Ник нарушителя <span class="req">*</span></label><input type="text" required>
+    <label>3. Что произошло <span class="req">*</span></label><textarea required></textarea>
+    <label>4. Ссылка на доказательства (скрин/видео) <span class="req">*</span></label><input type="text" required>
+    <label>5. Дата и время инцидента</label><input type="text" placeholder="например: 07.12.2026, 14:30">
+    <button type="submit">Отправить жалобу</button>
+    <div class="success">✅ Жалоба отправлена! Администрация рассмотрит её.</div>
+    <div class="error">❌ Ошибка отправки. Проверьте интернет и попробуйте ещё раз.</div>
+  </form>
+
+  <form class="form-card" id="form3" data-type="Иск в прокуратуру" data-emoji="🏛️">
+    <h2>🏛️ Иск в прокуратуру</h2>
+    <div class="hint">RP-суд: кражи, ДТП, коррупция офицеров.</div>
+    <label>1. Ваш ник <span class="req">*</span></label><input type="text" required>
+    <label>2. Ник ответчика <span class="req">*</span></label><input type="text" required>
+    <label>3. Суть иска <span class="req">*</span></label><textarea required></textarea>
+    <label>4. Сумма ущерба</label><input type="text" placeholder="например: 150 000$">
+    <label>5. Ссылка на доказательства <span class="req">*</span></label><input type="text" required>
+    <label>6. Дата и время инцидента</label><input type="text" placeholder="например: 07.12.2026, 14:30">
+    <button type="submit">Отправить иск</button>
+    <div class="success">✅ Иск отправлен! Прокуратура рассмотрит его.</div>
+    <div class="error">❌ Ошибка отправки. Проверьте интернет и попробуйте ещё раз.</div>
+  </form>
+</div>
+
+<script>
+  var DISCORD_WEBHOOK = "https://discord.com/api/webhooks/1579406988696359024/tZpO17AqFzT49hUkNVNzofJqIqiHTfROMS2SA-NjcjH7IbDupZB_7R1e9YIrLSJod7_H";
+
+  function show(n) {
+    document.querySelectorAll('.tab').forEach(function(t, i) { t.classList.toggle('active', i === n); });
+    document.querySelectorAll('.form-card').forEach(function(f, i) { f.classList.toggle('active', i === n); });
+  }
+
+  document.querySelectorAll('.form-card').forEach(function(form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var btn = form.querySelector('button');
+      btn.disabled = true; btn.textContent = 'Отправка...';
+      var type = form.dataset.type, emoji = form.dataset.emoji;
+      var fields = [];
+      form.querySelectorAll('label').forEach(function(lb, i) {
+        var el = form.querySelectorAll('input, select, textarea')[i];
+        if (!el) return;
+        var val = el.value.trim();
+        if (val) {
+          var name = lb.textContent.replace('*', '').trim();
+          fields.push('**' + name + '**: ' + val);
+        }
+      });
+      var now = new Date();
+      var dateStr = now.toLocaleDateString('ru-RU') + ', ' + now.toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
+      var payload = {
+        embeds: [{
+          title: emoji + ' ' + type,
+          description: fields.join('\n'),
+          color: 0x5a5ad2,
+          footer: { text: 'WISE RP • отправлено: ' + dateStr }
+        }]
+      };
+      fetch(DISCORD_WEBHOOK, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function(res) {
+        if (res.ok) {
+          form.querySelector('.success').style.display = 'block';
+          form.querySelector('.error').style.display = 'none';
+          form.reset();
+        } else { throw new Error('bad status'); }
+      }).catch(function() {
+        form.querySelector('.error').style.display = 'block';
+        form.querySelector('.success').style.display = 'none';
+      }).finally(function() {
+        btn.disabled = false; btn.textContent = 'Отправить';
+      });
+    });
+  });
+</script>
+</body>
+</html>
